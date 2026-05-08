@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Finance Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ═══════════════════ HOME PAGE ═══════════════════ -->
+  <section id="page-home" class="page active">
+    <div class="page-scroll">
+
+      <header class="home-header">
+        <div class="home-header-left">
+          <div class="app-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <h1 class="app-title">Finance Tracker</h1>
+            <p class="app-subtitle">Your personal money manager</p>
+          </div>
+        </div>
+        <div class="header-month-badge" id="header-month-badge"></div>
+      </header>
+
+      <!-- Overview Card -->
+      <div class="overview-card">
+
+        <!-- Net Balance -->
+        <div class="overview-top">
+          <div class="overview-month" id="overview-month">APRIL 2026</div>
+          <div class="overview-label">Net Balance</div>
+          <div class="overview-balance" id="overview-balance">
+            <span class="balance-amount" id="balance-amount-val">0.00</span>
+            <span class="balance-currency">₪</span>
+          </div>
+          <!-- Multi-currency row -->
+          <div class="currency-row" id="currency-row">
+            <span class="cur-pill" id="bal-eur">0.00 €</span>
+            <span class="cur-pill" id="bal-usd">$0.00</span>
+            <span class="cur-pill" id="bal-jod">0.00 د.أ</span>
+          </div>
+        </div>
+
+        <div class="overview-divider"></div>
+
+        <!-- Target Section -->
+        <div class="target-section">
+          <div class="target-header-row">
+            <div class="target-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <div class="target-title-col">
+              <span class="target-title">Monthly Goal</span>
+              <span class="target-ils-val" id="target-ils-display">10,000 ₪</span>
+            </div>
+            <div class="target-period-badge" id="target-days-badge">— days left</div>
+          </div>
+
+          <!-- Money Progress -->
+          <div class="progress-block">
+            <div class="progress-label-row">
+              <span class="prog-label">💰 Savings Progress</span>
+              <span class="prog-pct" id="money-pct">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill progress-fill-green" id="money-fill" style="width:0%"></div>
+            </div>
+            <div class="progress-meta-row">
+              <span id="money-earned">0 ₪ earned</span>
+              <span id="money-remaining" class="remaining-text">10,000 ₪ to go</span>
+            </div>
+          </div>
+
+          <!-- Time Progress -->
+          <div class="progress-block" id="time-progress-block">
+            <div class="progress-label-row">
+              <span class="prog-label">📅 Time Progress</span>
+              <span class="prog-pct" id="time-pct">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill progress-fill-blue" id="time-fill" style="width:0%"></div>
+            </div>
+            <div class="progress-meta-row">
+              <span id="time-start-label">—</span>
+              <span id="time-end-label" class="remaining-text">—</span>
+            </div>
+          </div>
+
+          <!-- Smart Target Insight -->
+          <div class="target-insight" id="target-insight" style="display:none">
+            <span class="target-insight-icon" id="target-insight-icon">✓</span>
+            <span id="target-insight-text">You're on track</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="section-label">QUICK ACTIONS</div>
+      <div class="quick-actions">
+        <button class="btn-quick-primary" onclick="quickAddIncome()">
+          <span class="quick-plus">+</span>
+          <span class="quick-amount" id="quick-primary-label">5 ₪</span>
+          <span class="quick-sub">Tap to add income</span>
+        </button>
+        <div class="quick-row">
+          <button class="btn-quick-secondary btn-green" onclick="quickAddSecondary()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span id="quick-secondary-label">+10 ₪</span>
+          </button>
+          <button class="btn-quick-secondary btn-red" onclick="openExpenseModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <span>Expense</span>
+          </button>
+          <button class="btn-quick-secondary btn-blue" onclick="openIncomeModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Income</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Today -->
+      <div class="section-label">TODAY</div>
+      <div class="today-cards">
+        <div class="today-card today-income">
+          <div class="today-card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Income</div>
+          <div class="today-card-value green" id="today-income">0.00 ₪</div>
+        </div>
+        <div class="today-card today-expense">
+          <div class="today-card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>Expenses</div>
+          <div class="today-card-value red" id="today-expenses">0.00 ₪</div>
+        </div>
+        <div class="today-card today-net">
+          <div class="today-card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Net</div>
+          <div class="today-card-value blue" id="today-net">0.00 ₪</div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="section-label">RECENT ACTIVITY</div>
+      <div class="card recent-card" id="recent-activity">
+        <div class="empty-state">
+          <div class="empty-icon">💸</div>
+          <p>No transactions yet</p>
+          <small>Start by adding income or expenses</small>
+          <button class="empty-cta" onclick="openIncomeModal()">+ Add first income</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════ TRANSACTIONS PAGE ═══════════════════ -->
+  <section id="page-transactions" class="page">
+    <div class="page-scroll">
+      <div class="page-header">
+        <h2>All Transactions</h2>
+        <p class="tx-count" id="tx-count">0 transactions</p>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="tx-search" placeholder="Search transactions..." oninput="renderTransactions()" />
+      </div>
+
+      <div class="filter-group">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="filter-icon"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        <span>Filters</span>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="setFilter('type','all',this)">All</button>
+        <button class="filter-btn" onclick="setFilter('type','income',this)">Income</button>
+        <button class="filter-btn" onclick="setFilter('type','expense',this)">Expenses</button>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="setFilter('currency','all',this)">All Currencies</button>
+        <button class="filter-btn" onclick="setFilter('currency','ILS',this)">₪ ILS</button>
+        <button class="filter-btn" onclick="setFilter('currency','EUR',this)">€ EUR</button>
+        <button class="filter-btn" onclick="setFilter('currency','USD',this)">$ USD</button>
+        <button class="filter-btn" onclick="setFilter('currency','JOD',this)">د.أ JOD</button>
+      </div>
+
+      <div id="tx-list"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ REPORTS PAGE ═══════════════════ -->
+  <section id="page-reports" class="page">
+    <div class="page-scroll">
+      <div class="page-header">
+        <h2>Monthly Report</h2>
+        <p id="report-month-label"></p>
+      </div>
+
+      <div class="report-cards">
+        <div class="card report-card report-income">
+          <div class="report-card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Total Income</div>
+          <div class="report-card-value green" id="report-income-ils">0.00 ₪</div>
+          <div class="report-conversions" id="report-income-conv"></div>
+        </div>
+        <div class="card report-card report-expense">
+          <div class="report-card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>Total Expenses</div>
+          <div class="report-card-value red" id="report-expense-ils">0.00 ₪</div>
+          <div class="report-conversions" id="report-expense-conv"></div>
+        </div>
+        <div class="card report-card report-net">
+          <div class="report-card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Net Result</div>
+          <div class="report-card-value blue" id="report-net-ils">0.00 ₪</div>
+          <div class="report-conversions" id="report-net-conv"></div>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <h3 class="chart-title">Income vs Expenses</h3>
+        <div class="bar-chart-wrap"><canvas id="bar-chart"></canvas></div>
+      </div>
+
+      <div class="card chart-card">
+        <h3 class="chart-title">Expenses by Category</h3>
+        <div class="pie-wrap"><canvas id="pie-chart" width="160" height="160"></canvas></div>
+        <div id="pie-legend" class="pie-legend"></div>
+      </div>
+
+      <div class="export-section">
+        <div class="section-label">EXPORT REPORT</div>
+        <div class="export-btns">
+          <button class="btn-export" onclick="exportPDF()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Export PDF
+          </button>
+          <button class="btn-export" onclick="exportExcel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SETTINGS PAGE ═══════════════════ -->
+  <section id="page-settings" class="page">
+    <div class="page-scroll">
+      <div class="page-header">
+        <h2>Settings</h2>
+        <p>Manage your finance tracker</p>
+      </div>
+
+      <!-- Monthly Target -->
+      <div class="card settings-card">
+        <div class="settings-card-header">
+          <div class="settings-icon blue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div><div class="settings-card-title">Monthly Target</div><div class="settings-card-sub">Set your income goal in ILS</div></div>
+        </div>
+        <div class="settings-row">
+          <span>Target (ILS ₪)</span>
+          <span id="settings-target-ils" class="settings-value">10,000 ₪</span>
+        </div>
+        <div class="settings-row">
+          <span>≈ EUR</span><span id="settings-target-eur" class="settings-value dim">—</span>
+        </div>
+        <div class="settings-row">
+          <span>≈ USD</span><span id="settings-target-usd" class="settings-value dim">—</span>
+        </div>
+        <div class="settings-row">
+          <span>≈ JOD</span><span id="settings-target-jod" class="settings-value dim">—</span>
+        </div>
+        <div class="settings-row">
+          <span>Start Date</span><span id="settings-start-date" class="settings-value dim">Not set</span>
+        </div>
+        <div class="settings-row">
+          <span>End Date</span><span id="settings-end-date" class="settings-value dim">Not set</span>
+        </div>
+        <button class="btn-settings-action" onclick="openTargetModal()">Edit Target</button>
+      </div>
+
+      <!-- Exchange Rates -->
+      <div class="card settings-card">
+        <div class="settings-card-header">
+          <div class="settings-icon purple-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div><div class="settings-card-title">Exchange Rates</div><div class="settings-card-sub">Live rates based on 1 ILS</div></div>
+        </div>
+        <div class="settings-row"><span>1 ₪ → EUR</span><span id="rate-eur" class="settings-value">—</span></div>
+        <div class="settings-row"><span>1 ₪ → USD</span><span id="rate-usd" class="settings-value">—</span></div>
+        <div class="settings-row"><span>1 ₪ → JOD</span><span id="rate-jod" class="settings-value">—</span></div>
+        <div class="settings-row"><span>Last updated</span><span id="rate-updated" class="settings-value dim">—</span></div>
+        <button class="btn-settings-action" id="btn-refresh-rates" onclick="fetchRates(true)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Refresh Rates
+        </button>
+      </div>
+
+      <!-- Quick Add Values -->
+      <div class="card settings-card">
+        <div class="settings-card-header">
+          <div class="settings-icon green-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          <div><div class="settings-card-title">Quick Add Values</div><div class="settings-card-sub">Default buttons on home screen</div></div>
+        </div>
+        <div class="settings-row"><span>Primary</span><span id="settings-primary" class="settings-value green">+5 ₪</span></div>
+        <div class="settings-row"><span>Secondary</span><span id="settings-secondary" class="settings-value green">+10 ₪</span></div>
+        <button class="btn-settings-action" onclick="openQuickAddModal()">Edit Quick Add</button>
+      </div>
+
+      <!-- Data Storage -->
+      <div class="card settings-card">
+        <div class="settings-card-header">
+          <div class="settings-icon orange-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+          <div><div class="settings-card-title">Data Storage</div><div class="settings-card-sub">Local — never leaves your device</div></div>
+        </div>
+        <p class="settings-body">This app uses <strong>localStorage</strong> to save all your financial data directly on your device. Your data works completely offline and is never sent to any server.</p>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="card settings-card danger-card">
+        <div class="settings-card-header">
+          <div class="settings-icon red-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></div>
+          <div><div class="settings-card-title danger">Danger Zone</div><div class="settings-card-sub">Permanently delete all your data</div></div>
+        </div>
+        <button class="btn-danger" onclick="openClearModal()">Clear All Data</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchPage('home',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </button>
+    <button class="nav-btn" onclick="switchPage('transactions',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      Transactions
+    </button>
+    <button class="nav-btn" onclick="switchPage('reports',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Reports
+    </button>
+    <button class="nav-btn" onclick="switchPage('settings',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </button>
+  </nav>
+
+</div><!-- #app -->
+
+<!-- ═══════════════════ MODALS ═══════════════════ -->
+
+<!-- Add Expense -->
+<div id="modal-expense" class="modal-overlay" onclick="closeModalOutside(event,'modal-expense')">
+  <div class="modal">
+    <div class="modal-drag-handle"></div>
+    <div class="modal-header">
+      <h3>Add Expense</h3>
+      <button class="modal-close" onclick="closeModal('modal-expense')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <label>Amount</label>
+      <div class="input-row">
+        <input type="number" id="expense-amount" placeholder="0.00" min="0" step="0.01" inputmode="decimal"/>
+        <select id="expense-currency">
+          <option value="ILS">₪ ILS</option>
+          <option value="EUR">€ EUR</option>
+          <option value="USD">$ USD</option>
+          <option value="JOD">د.أ JOD</option>
+        </select>
+      </div>
+      <label>Category</label>
+      <select id="expense-category">
+        <option value="Food">🍔 Food</option>
+        <option value="Transport">🚗 Transport</option>
+        <option value="Shopping">🛒 Shopping</option>
+        <option value="Health">💊 Health</option>
+        <option value="Entertainment">🎬 Entertainment</option>
+        <option value="Bills">📃 Bills</option>
+        <option value="Rent">🏠 Rent</option>
+        <option value="Education">📚 Education</option>
+        <option value="Other">📦 Other</option>
+      </select>
+      <label>Note <span class="label-opt">(optional)</span></label>
+      <input type="text" id="expense-note" placeholder="Add a note..." />
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal('modal-expense')">Cancel</button>
+      <button class="btn-modal-confirm red" onclick="addExpense()">Add Expense</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Income -->
+<div id="modal-income" class="modal-overlay" onclick="closeModalOutside(event,'modal-income')">
+  <div class="modal">
+    <div class="modal-drag-handle"></div>
+    <div class="modal-header">
+      <h3>Add Income</h3>
+      <button class="modal-close" onclick="closeModal('modal-income')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <label>Amount</label>
+      <div class="input-row">
+        <input type="number" id="income-amount" placeholder="0.00" min="0" step="0.01" inputmode="decimal"/>
+        <select id="income-currency">
+          <option value="ILS">₪ ILS</option>
+          <option value="EUR">€ EUR</option>
+          <option value="USD">$ USD</option>
+          <option value="JOD">د.أ JOD</option>
+        </select>
+      </div>
+      <label>Source / Note</label>
+      <input type="text" id="income-note" placeholder="Salary, freelance..." />
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal('modal-income')">Cancel</button>
+      <button class="btn-modal-confirm green" onclick="addIncome()">Add Income</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Target -->
+<div id="modal-target" class="modal-overlay" onclick="closeModalOutside(event,'modal-target')">
+  <div class="modal">
+    <div class="modal-drag-handle"></div>
+    <div class="modal-header">
+      <h3>Edit Target</h3>
+      <button class="modal-close" onclick="closeModal('modal-target')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <label>Target Amount (ILS ₪)</label>
+      <input type="number" id="target-ils-input" placeholder="10000" min="0" inputmode="decimal"/>
+      <label>Start Date</label>
+      <input type="date" id="target-start-input" />
+      <label>End Date</label>
+      <input type="date" id="target-end-input" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal('modal-target')">Cancel</button>
+      <button class="btn-modal-confirm blue" onclick="saveTarget()">Save Target</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Quick Add -->
+<div id="modal-quickadd" class="modal-overlay" onclick="closeModalOutside(event,'modal-quickadd')">
+  <div class="modal">
+    <div class="modal-drag-handle"></div>
+    <div class="modal-header">
+      <h3>Quick Add Values</h3>
+      <button class="modal-close" onclick="closeModal('modal-quickadd')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <label>Primary Amount (₪)</label>
+      <input type="number" id="quickadd-primary" placeholder="5" min="1" inputmode="decimal"/>
+      <label>Secondary Amount (₪)</label>
+      <input type="number" id="quickadd-secondary" placeholder="10" min="1" inputmode="decimal"/>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal('modal-quickadd')">Cancel</button>
+      <button class="btn-modal-confirm blue" onclick="saveQuickAdd()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Clear Data -->
+<div id="modal-clear" class="modal-overlay" onclick="closeModalOutside(event,'modal-clear')">
+  <div class="modal">
+    <div class="modal-drag-handle"></div>
+    <div class="modal-header">
+      <h3>Clear All Data</h3>
+      <button class="modal-close" onclick="closeModal('modal-clear')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-warn-icon">⚠️</div>
+      <p class="modal-warn-text">This will permanently delete all transactions and reset all settings. This action <strong>cannot be undone</strong>.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal('modal-clear')">Cancel</button>
+      <button class="btn-modal-confirm red" onclick="clearAllData()">Clear Everything</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
